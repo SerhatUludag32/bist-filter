@@ -55,7 +55,7 @@ Formül tarayıcıda değerlendirilir: site aktif `stocks` LEFT JOIN `metrics` s
 - Her istekte tam 4 dönem gönderilir; `UFRS` daha azında boş dönüyor.
 - Dönem listesi tamamlanmış son çeyrekten başlar. Kütüphanenin takvimi 3. çeyrek bilançolarını Aralık'a kadar istemiyor. Yayınlanmamış dönemde tüm değerler boş veya 0 gelir ve o dönem atılır. Bugün 104 şirketin 3. çeyreği böyle yakalanıyor.
 - 12 çeyrek çekilir: tablolar kümülatif olduğu için önceki TTM, 2 yıl öncenin aynı dönemine ihtiyaç duyar.
-- Grup: önce `XI_29`, veri yoksa `UFRS`. `UFRS` dönen şirket `is_financial = true`. İkisinde de yoksa hisse "tablo yok" sayılır, hata sayılmaz. Bazı aracı kurumlar böyle (ISFIN).
+- Grup sırası: `XI_29`, `UFRS_K` (konsolide), `UFRS` (solo). Şirketlerin açıkladığı rakam konsoliddir (GARAN 9 ay: konsolide 96,62 mr, solo 97,19 mr). Konsolide tablo solodan 2 çeyrek veya daha eskiyse terk edilmiş sayılır, solo kullanılır (AKGRT). `XI_29` dışındaki grup `is_financial = true`. İkisinde de yoksa hisse "tablo yok" sayılır, hata sayılmaz. Bazı aracı kurumlar böyle (ISFIN).
 
 ## Veri modeli
 
@@ -93,7 +93,7 @@ Veri yoksa 0 yazılmaz. Bilanço tablosu sabit şablondur ve kaynağın tüm dö
 
 **Enflasyon muhasebesi (açık nokta):** Kaynak her dönemi yayınlandığı haliyle veriyor gibi görünüyor. Bu doğruysa büyüme yaklaşık nominaldir ve `UFE(12)` ile karşılaştırmak mantıklıdır, ama TTM farklı satın alma güçlerini karıştırır. Tablolar elle doğrulanır, sonuç sitede not olarak gösterilir ve finans uzmanına sorulur.
 
-**Finansal şirketler (`UFRS`):** Etiketleri farklıdır ve nakit akışı gelmez. Bankada net kâr `23.1 Grubun Karı/Zararı`, özkaynak `XVI. ÖZKAYNAKLAR − 16.5 Azınlık Payları`. Sigortada net kâr `N- Dönem Net Karı veya Zararı`, özkaynak `Özsermaye Toplamı − G-Azınlık Payları`. Yalnızca net kâr büyüme, F/K, ROE, ROE sektör farkı ve özsermaye hesaplanır; diğerleri boş kalır, formülde "belirsiz" olur. Etiket bulunamazsa o metrik boş kalır.
+**Finansal şirketler (`UFRS_K` / `UFRS`):** Etiketleri farklıdır ve nakit akışı gelmez. Bankada net kâr `23.1 Grubun Karı/Zararı`, özkaynak `XVI. ÖZKAYNAKLAR − 16.5 Azınlık Payları`. Sigortada net kâr `N- Dönem Net Karı veya Zararı`, özkaynak `Özsermaye Toplamı − G-Azınlık Payları`. Yalnızca net kâr büyüme, F/K, ROE, ROE sektör farkı ve özsermaye hesaplanır; diğerleri boş kalır, formülde "belirsiz" olur. Etiket bulunamazsa o metrik boş kalır.
 
 ## Sektör
 

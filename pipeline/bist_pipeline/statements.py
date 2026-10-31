@@ -12,9 +12,12 @@ from typing import Any
 
 from borsapy._providers.isyatirim import get_isyatirim_provider
 
-from .model import Row, Statement, Statements, format_period
+from .model import Row, Statement, Statements, format_period, quarters_between
 
-GROUPS = ("XI_29", "UFRS")
+# UFRS_K konsolide, UFRS solo. Şirketlerin açıkladığı ve piyasanın izlediği rakam konsoliddir;
+# solo yalnızca konsolide tablosu olmayan finansal şirketler için yedektir.
+GROUPS = ("XI_29", "UFRS_K", "UFRS")
+STALE_CONSOLIDATED_QUARTERS = 2
 QUARTER_COUNT = 12
 BATCH_SIZE = 4
 KIND_PREFIXES = {"balance": ("1", "2"), "income": ("3",), "cashflow": ("4",)}
@@ -103,14 +106,26 @@ def fetch_statements(code: str, today: date | None = None) -> Statements:
     periods = periods_to_fetch(today or date.today())
     batches_of_periods = [periods[i : i + BATCH_SIZE] for i in range(0, len(periods), BATCH_SIZE)]
 
+    found: dict[str, Statements] = {}
     for group in GROUPS:
         batches = [(batch, _fetch_batch(code, group, batch)) for batch in batches_of_periods]
         income = merge_items(batches, "income")
-        if income.periods:
-            return Statements(
-                group=group,
-                income=income,
-                balance=merge_items(batches, "balance"),
-                cashflow=merge_items(batches, "cashflow"),
-            )
+        if not income.periods:
+            continue
+        found[group] = Statements(
+            group=group,
+            income=income,
+            balance=merge_items(batches, "balance"),
+            cashflow=merge_items(batches, "cashflow"),
+        )
+        if group == "XI_29":
+            return found[group]
+
+    consolidated, solo = found.get("UFRS_K"), found.get("UFRS")
+    if consolidated and solo:
+        newer_by = quarters_between(solo.income.periods[0], consolidated.income.periods[0])
+        # Bir çeyreklik fark konsolidenin birkaç gün geç yayınlanmasıdır; daha fazlası terk edilmiş tablodur (AKGRT).
+        return solo if newer_by >= STALE_CONSOLIDATED_QUARTERS else consolidated
+    if consolidated or solo:
+        return consolidated or solo
     raise NoStatements(code)

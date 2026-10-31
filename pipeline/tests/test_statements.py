@@ -1,7 +1,8 @@
 from datetime import date
 
 from bist_pipeline.sectors import assign_sectors
-from bist_pipeline.statements import merge_items, periods_to_fetch
+from bist_pipeline import statements as statements_module
+from bist_pipeline.statements import fetch_statements, merge_items, periods_to_fetch
 
 
 def item(code, label, *values):
@@ -64,3 +65,39 @@ def test_kinds_are_split_by_item_code_and_indent_is_recorded():
 def test_stock_gets_the_narrowest_index_sector():
     sectors = assign_sectors({"XUSIN": ["ACSEL", "AAA"], "XKMYA": ["ACSEL"]})
     assert sectors == {"ACSEL": "Kimya ve Petrol", "AAA": "Diğer Sanayi"}
+
+
+def test_banks_prefer_consolidated_statements(monkeypatch):
+    def fake_batch(code, group, periods):
+        value = {"UFRS_K": 96.0, "UFRS": 97.0}.get(group)
+        return [] if value is None else [item("3A", "23.1 Grubun Karı/Zararı", value, value, value, value)]
+
+    monkeypatch.setattr(statements_module, "_fetch_batch", fake_batch)
+    result = fetch_statements("GARAN", date(2026, 10, 31))
+    assert result.group == "UFRS_K"
+    assert result.income.rows[0].values["2026Q3"] == 96.0
+
+
+def test_solo_is_the_fallback_when_there_is_no_consolidated_table(monkeypatch):
+    def fake_batch(code, group, periods):
+        return [item("3A", "Kâr", 5, 5, 5, 5)] if group == "UFRS" else []
+
+    monkeypatch.setattr(statements_module, "_fetch_batch", fake_batch)
+    assert fetch_statements("X", date(2026, 10, 31)).group == "UFRS"
+
+
+def test_solo_replaces_consolidated_only_when_consolidated_is_abandoned(monkeypatch):
+    def batches(consolidated_period):
+        def fake_batch(code, group, periods):
+            if group == "XI_29":
+                return []
+            latest = (2026, 9) if group == "UFRS" else consolidated_period
+            values = [5 if period <= latest else 0 for period in periods]
+            return [item("3A", "Kâr", *values)]
+
+        return fake_batch
+
+    monkeypatch.setattr(statements_module, "_fetch_batch", batches((2026, 6)))
+    assert fetch_statements("YENI", date(2026, 10, 31)).group == "UFRS_K"
+    monkeypatch.setattr(statements_module, "_fetch_batch", batches((2024, 9)))
+    assert fetch_statements("AKGRT", date(2026, 10, 31)).group == "UFRS"
