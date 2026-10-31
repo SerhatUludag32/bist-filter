@@ -49,8 +49,8 @@ export function MetricList({ row, inputs }: { row: StockRow; inputs: Record<stri
                       <table className="mt-1.5 w-full">
                         <tbody>
                           {input.terms.map((term, index) => (
-                            <tr key={index}>
-                              <td className="py-0.5 pr-2 text-ink-2">{term.label}</td>
+                            <tr key={index} className={term.label.startsWith("=") ? "font-medium [&>td]:pb-2" : ""}>
+                              <td className={`py-0.5 pr-2 ${term.label.startsWith("=") ? "text-ink" : "text-ink-2"}`}>{term.label}</td>
                               <td className="num whitespace-nowrap py-0.5 pr-3 text-ink-3">{term.period ? formatPeriod(term.period) : ""}</td>
                               <td className="num whitespace-nowrap py-0.5 text-right">{termValue(term.value)}</td>
                             </tr>

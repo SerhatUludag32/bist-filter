@@ -23,8 +23,9 @@ export default function LoginPage() {
       options: { shouldCreateUser: false },
     });
     setBusy(false);
-    // İzinsiz mail ayrıştırılmasın diye yalnızca kapasite ve ağ hataları gösterilir.
-    if (authError && (authError.status === 429 || authError.status === undefined || authError.status >= 500)) {
+    // Listede olmayan mail, listede olanla aynı görünür. Diğer hatalar gizlenmez:
+    // yoksa yapılandırma veya kota sorununda kullanıcı hiç gelmeyecek bir kodu bekler.
+    if (authError && authError.code !== "otp_disabled") {
       setError("Kod şu anda gönderilemedi. Birkaç dakika sonra tekrar deneyin.");
       return;
     }

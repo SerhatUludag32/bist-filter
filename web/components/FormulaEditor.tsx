@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { FIELDS, MACRO_FIELDS, norm, type FormulaField } from "@/lib/formula";
 
 const ALL_FIELDS = [...FIELDS, ...MACRO_FIELDS];
@@ -26,6 +26,14 @@ export function FormulaEditor({ value, onChange, invalid, describedBy }: Props) 
   const [focused, setFocused] = useState(false);
   const [highlight, setHighlight] = useState(0);
   const [dismissed, setDismissed] = useState(false);
+  const pendingCaret = useRef<number | null>(null);
+
+  // Öneri kabul edilince imleç, değer DOM'a yazıldıktan hemen sonra konur.
+  useLayoutEffect(() => {
+    if (pendingCaret.current === null) return;
+    area.current?.setSelectionRange(pendingCaret.current, pendingCaret.current);
+    pendingCaret.current = null;
+  }, [value]);
 
   const { start, word } = wordBefore(value, caret);
 
@@ -44,10 +52,8 @@ export function FormulaEditor({ value, onChange, invalid, describedBy }: Props) 
     const position = start + field.signature.length;
     setCaret(position);
     setDismissed(true);
-    requestAnimationFrame(() => {
-      area.current?.focus();
-      area.current?.setSelectionRange(position, position);
-    });
+    pendingCaret.current = position;
+    area.current?.focus();
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {

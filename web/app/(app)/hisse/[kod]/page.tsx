@@ -25,7 +25,7 @@ export default async function StockPage({ params }: Props) {
 
   return (
     <main className="h-full overflow-auto">
-      <div className="mx-auto grid max-w-[1320px] gap-6 px-4 py-5 sm:px-6">
+      <div className="mx-auto grid max-w-[1560px] grid-cols-[minmax(0,1fr)] gap-6 px-4 py-5 sm:px-6">
         <Link href="/hisseler" className="inline-flex items-center gap-1 justify-self-start text-ink-2 hover:text-ink">
           <ArrowLeft size={14} /> Hisseler
         </Link>
@@ -66,19 +66,20 @@ export default async function StockPage({ params }: Props) {
           </ul>
         )}
 
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_420px]">
-          <section aria-labelledby="fiyat-baslik" className="rounded-[6px] border border-line bg-surface p-4">
-            <h2 id="fiyat-baslik" className="font-semibold">Fiyat, son 1 yıl (TL)</h2>
-            <PriceChart points={prices} />
-          </section>
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
+          <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6">
+            <section aria-labelledby="fiyat-baslik" className="rounded-[6px] border border-line bg-surface p-4">
+              <h2 id="fiyat-baslik" className="font-semibold">Fiyat, son 1 yıl (TL)</h2>
+              <PriceChart points={prices} />
+            </section>
+            <StatementTabs statements={statements} />
+          </div>
           <section aria-labelledby="metrik-baslik" className="rounded-[6px] border border-line bg-surface">
             <h2 id="metrik-baslik" className="px-4 pt-4 font-semibold">Metrikler</h2>
             <p className="px-4 pb-2 pt-0.5 text-ink-2">Hesabı görmek için bir satırı açın.</p>
             <MetricList row={row} inputs={inputs} />
           </section>
         </div>
-
-        <StatementTabs statements={statements} />
       </div>
     </main>
   );

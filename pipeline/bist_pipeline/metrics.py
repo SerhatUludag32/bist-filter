@@ -51,6 +51,10 @@ def _term(label: str, period: str | None, value: float | None) -> dict[str, Any]
     return {"label": label, "period": period, "value": value}
 
 
+def _with_subtotal(label: str, terms: list[dict[str, Any]], total: float | None) -> list[dict[str, Any]]:
+    return [*terms, _term(f"= {label}", None, total)] if terms else []
+
+
 def latest_period(statement: Statement) -> str | None:
     return statement.periods[0] if statement.periods else None
 
@@ -148,7 +152,8 @@ def compute_stock(
     result["net_kar_buyume"] = _growth(profit, previous_profit)
     inputs["net_kar_buyume"] = {
         "formula": "Son 12 ay net kâr / önceki 12 ay net kâr − 1",
-        "terms": profit_terms + previous_profit_terms,
+        "terms": _with_subtotal("Son 12 ay", profit_terms, profit)
+        + _with_subtotal("Önceki 12 ay", previous_profit_terms, previous_profit),
     }
 
     if profit not in (None, 0) and market_cap is not None:
@@ -199,7 +204,8 @@ def compute_stock(
     result["satis_buyume"] = _growth(sales, previous_sales)
     inputs["satis_buyume"] = {
         "formula": "Son 12 ay satış / önceki 12 ay satış − 1",
-        "terms": sales_terms + previous_sales_terms,
+        "terms": _with_subtotal("Son 12 ay", sales_terms, sales)
+        + _with_subtotal("Önceki 12 ay", previous_sales_terms, previous_sales),
     }
 
     gross, gross_terms = ttm(gross_row, period)

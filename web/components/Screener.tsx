@@ -308,7 +308,7 @@ function buildColumns(formula: Formula | null, tab: Status): Column<Result>[] {
     {
       id: "market_cap",
       header: "Piyasa değeri",
-      width: 124,
+      width: 146,
       align: "right",
       sortValue: ({ row }) => row.market_cap,
       render: ({ row }) => <span className="num">{METRIC_COLUMNS.find((column) => column.key === "market_cap")?.format(row.market_cap)}</span>,
