@@ -1,0 +1,1964 @@
+{
+ "macro": {
+  "ufe_12": 30.0,
+  "tufe_12": 35.0
+ },
+ "rows": [
+  {
+   "code": "DEMO01",
+   "net_kar_buyume": 62.0,
+   "satis_buyume": 45.0,
+   "ozsermaye_karlilik_sektor_yillik": 8.2,
+   "brut_kar_marji_sektor_yillik": 3.1,
+   "fiyat_kazanc_orani": 11.4,
+   "cari_oran": 2.3,
+   "toplam_borc": 1200.0,
+   "ozsermaye": 8000.0,
+   "net_borc": 900.0,
+   "favok": 1500.0
+  },
+  {
+   "code": "DEMO02",
+   "net_kar_buyume": 51.0,
+   "satis_buyume": 38.0,
+   "ozsermaye_karlilik_sektor_yillik": 2.0,
+   "brut_kar_marji_sektor_yillik": 0.4,
+   "fiyat_kazanc_orani": 14.8,
+   "cari_oran": 1.8,
+   "toplam_borc": 2400.0,
+   "ozsermaye": 9000.0,
+   "net_borc": 2600.0,
+   "favok": 1800.0
+  },
+  {
+   "code": "DEMO03",
+   "net_kar_buyume": 58.0,
+   "satis_buyume": 40.0,
+   "ozsermaye_karlilik_sektor_yillik": 5.0,
+   "brut_kar_marji_sektor_yillik": 2.0,
+   "fiyat_kazanc_orani": 26.5,
+   "cari_oran": 2.1,
+   "toplam_borc": 1500.0,
+   "ozsermaye": 9500.0,
+   "net_borc": 1000.0,
+   "favok": 1400.0
+  },
+  {
+   "code": "DEMO04",
+   "net_kar_buyume": 140.0,
+   "satis_buyume": 120.0,
+   "ozsermaye_karlilik_sektor_yillik": 9.0,
+   "brut_kar_marji_sektor_yillik": 4.0,
+   "fiyat_kazanc_orani": 18.0,
+   "cari_oran": 2.1,
+   "toplam_borc": 1800.0,
+   "ozsermaye": 9000.0,
+   "net_borc": 1500.0,
+   "favok": 1500.0
+  },
+  {
+   "code": "DEMO05",
+   "net_kar_buyume": 70.0,
+   "satis_buyume": 12.0,
+   "ozsermaye_karlilik_sektor_yillik": 4.0,
+   "brut_kar_marji_sektor_yillik": 1.5,
+   "fiyat_kazanc_orani": 12.0,
+   "cari_oran": 2.0,
+   "toplam_borc": 1300.0,
+   "ozsermaye": 9000.0,
+   "net_borc": 1100.0,
+   "favok": 1600.0
+  },
+  {
+   "code": "DEMO06",
+   "net_kar_buyume": 55.0,
+   "satis_buyume": 35.0,
+   "ozsermaye_karlilik_sektor_yillik": 3.0,
+   "brut_kar_marji_sektor_yillik": 1.0,
+   "fiyat_kazanc_orani": 9.0,
+   "cari_oran": 1.2,
+   "toplam_borc": 6000.0,
+   "ozsermaye": 10000.0,
+   "net_borc": 7000.0,
+   "favok": 2000.0
+  },
+  {
+   "code": "DEMO07",
+   "net_kar_buyume": 48.0,
+   "satis_buyume": 33.0,
+   "ozsermaye_karlilik_sektor_yillik": 1.0,
+   "brut_kar_marji_sektor_yillik": 0.2,
+   "fiyat_kazanc_orani": 19.5,
+   "cari_oran": 1.9,
+   "toplam_borc": 2000.0,
+   "ozsermaye": 9000.0,
+   "net_borc": 1200.0,
+   "favok": 1400.0
+  },
+  {
+   "code": "DEMO08",
+   "net_kar_buyume": 52.0,
+   "satis_buyume": 41.0,
+   "ozsermaye_karlilik_sektor_yillik": -4.0,
+   "brut_kar_marji_sektor_yillik": -1.2,
+   "fiyat_kazanc_orani": 7.5,
+   "cari_oran": 2.4,
+   "toplam_borc": 1000.0,
+   "ozsermaye": 9000.0,
+   "net_borc": 800.0,
+   "favok": 1300.0
+  },
+  {
+   "code": "DEMO09",
+   "net_kar_buyume": 66.0,
+   "satis_buyume": 39.0,
+   "ozsermaye_karlilik_sektor_yillik": 4.0,
+   "brut_kar_marji_sektor_yillik": 2.0,
+   "fiyat_kazanc_orani": 13.0,
+   "cari_oran": 2.0,
+   "toplam_borc": 1500.0,
+   "ozsermaye": 9000.0,
+   "net_borc": null,
+   "favok": 1200.0
+  },
+  {
+   "code": "DEMO10",
+   "net_kar_buyume": 35.0,
+   "satis_buyume": 31.0,
+   "ozsermaye_karlilik_sektor_yillik": 6.0,
+   "brut_kar_marji_sektor_yillik": 2.5,
+   "fiyat_kazanc_orani": 10.0,
+   "cari_oran": 2.2,
+   "toplam_borc": 1400.0,
+   "ozsermaye": 9000.0,
+   "net_borc": 1000.0,
+   "favok": 1500.0
+  },
+  {
+   "code": "ZERO_DEN",
+   "net_kar_buyume": 40,
+   "favok": 0,
+   "net_borc": 5,
+   "fiyat_kazanc_orani": 10
+  },
+  {
+   "code": "NEG_DEN",
+   "net_kar_buyume": 20,
+   "favok": -5,
+   "net_borc": 5,
+   "fiyat_kazanc_orani": -3,
+   "ozsermaye": -4,
+   "toplam_borc": 9
+  },
+  {
+   "code": "EMPTY"
+  },
+  {
+   "code": "SMALL",
+   "net_kar_buyume": 0.5,
+   "satis_buyume": -0.5,
+   "cari_oran": 1.5,
+   "fiyat_kazanc_orani": 0.001
+  }
+ ],
+ "cases": [
+  {
+   "source": "NetKarBuyume() > 10",
+   "expected": {
+    "DEMO01": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO02": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO03": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO04": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO05": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO06": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO07": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO08": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO09": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO10": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "ZERO_DEN": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "NEG_DEN": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "EMPTY": {
+     "status": "unknown",
+     "conditions": [
+      null
+     ]
+    },
+    "SMALL": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    }
+   }
+  },
+  {
+   "source": "NetKarBuyume() > UFE(12) + 15 and NetKarBuyume() < UFE(12) + 50",
+   "expected": {
+    "DEMO01": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO02": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO03": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO04": {
+     "status": "failed",
+     "conditions": [
+      true,
+      false
+     ]
+    },
+    "DEMO05": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO06": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO07": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO08": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO09": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO10": {
+     "status": "failed",
+     "conditions": [
+      false,
+      true
+     ]
+    },
+    "ZERO_DEN": {
+     "status": "failed",
+     "conditions": [
+      false,
+      true
+     ]
+    },
+    "NEG_DEN": {
+     "status": "failed",
+     "conditions": [
+      false,
+      true
+     ]
+    },
+    "EMPTY": {
+     "status": "unknown",
+     "conditions": [
+      null,
+      null
+     ]
+    },
+    "SMALL": {
+     "status": "failed",
+     "conditions": [
+      false,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "source": "netkarbuyume() >= 40 VE favok() != 0",
+   "expected": {
+    "DEMO01": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO02": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO03": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO04": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO05": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO06": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO07": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO08": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO09": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO10": {
+     "status": "failed",
+     "conditions": [
+      false,
+      true
+     ]
+    },
+    "ZERO_DEN": {
+     "status": "failed",
+     "conditions": [
+      true,
+      false
+     ]
+    },
+    "NEG_DEN": {
+     "status": "failed",
+     "conditions": [
+      false,
+      true
+     ]
+    },
+    "EMPTY": {
+     "status": "unknown",
+     "conditions": [
+      null,
+      null
+     ]
+    },
+    "SMALL": {
+     "status": "failed",
+     "conditions": [
+      false,
+      null
+     ]
+    }
+   }
+  },
+  {
+   "source": "NetKarBuyume() > 100 veya CariOran() >= 1.5",
+   "expected": {
+    "DEMO01": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO02": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO03": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO04": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO05": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO06": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "DEMO07": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO08": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO09": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO10": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "ZERO_DEN": {
+     "status": "unknown",
+     "conditions": [
+      null
+     ]
+    },
+    "NEG_DEN": {
+     "status": "unknown",
+     "conditions": [
+      null
+     ]
+    },
+    "EMPTY": {
+     "status": "unknown",
+     "conditions": [
+      null
+     ]
+    },
+    "SMALL": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    }
+   }
+  },
+  {
+   "source": "not NetKarBuyume() > 10",
+   "expected": {
+    "DEMO01": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "DEMO02": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "DEMO03": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "DEMO04": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "DEMO05": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "DEMO06": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "DEMO07": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "DEMO08": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "DEMO09": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "DEMO10": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "ZERO_DEN": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "NEG_DEN": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "EMPTY": {
+     "status": "unknown",
+     "conditions": [
+      null
+     ]
+    },
+    "SMALL": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    }
+   }
+  },
+  {
+   "source": "degil (NetKarBuyume() > 10 or CariOran() > 2)",
+   "expected": {
+    "DEMO01": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "DEMO02": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "DEMO03": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "DEMO04": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "DEMO05": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "DEMO06": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "DEMO07": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "DEMO08": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "DEMO09": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "DEMO10": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "ZERO_DEN": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "NEG_DEN": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "EMPTY": {
+     "status": "unknown",
+     "conditions": [
+      null
+     ]
+    },
+    "SMALL": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    }
+   }
+  },
+  {
+   "source": "NetBorc() / FAVOK() < 2",
+   "expected": {
+    "DEMO01": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO02": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO03": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO04": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO05": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO06": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "DEMO07": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO08": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO09": {
+     "status": "unknown",
+     "conditions": [
+      null
+     ]
+    },
+    "DEMO10": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "ZERO_DEN": {
+     "status": "unknown",
+     "conditions": [
+      null
+     ]
+    },
+    "NEG_DEN": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "EMPTY": {
+     "status": "unknown",
+     "conditions": [
+      null
+     ]
+    },
+    "SMALL": {
+     "status": "unknown",
+     "conditions": [
+      null
+     ]
+    }
+   }
+  },
+  {
+   "source": "ToplamBorc() / Ozsermaye() < 0.35",
+   "expected": {
+    "DEMO01": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO02": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO03": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO04": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO05": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO06": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "DEMO07": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO08": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO09": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO10": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "ZERO_DEN": {
+     "status": "unknown",
+     "conditions": [
+      null
+     ]
+    },
+    "NEG_DEN": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "EMPTY": {
+     "status": "unknown",
+     "conditions": [
+      null
+     ]
+    },
+    "SMALL": {
+     "status": "unknown",
+     "conditions": [
+      null
+     ]
+    }
+   }
+  },
+  {
+   "source": "-FiyatKazancOrani() > -20",
+   "expected": {
+    "DEMO01": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO02": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO03": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "DEMO04": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO05": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO06": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO07": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO08": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO09": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO10": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "ZERO_DEN": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "NEG_DEN": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "EMPTY": {
+     "status": "unknown",
+     "conditions": [
+      null
+     ]
+    },
+    "SMALL": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    }
+   }
+  },
+  {
+   "source": "2 + 3 * 4 == 14",
+   "expected": {
+    "DEMO01": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO02": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO03": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO04": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO05": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO06": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO07": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO08": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO09": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO10": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "ZERO_DEN": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "NEG_DEN": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "EMPTY": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "SMALL": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    }
+   }
+  },
+  {
+   "source": "(2 + 3) * 4 == 20",
+   "expected": {
+    "DEMO01": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO02": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO03": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO04": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO05": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO06": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO07": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO08": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO09": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO10": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "ZERO_DEN": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "NEG_DEN": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "EMPTY": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "SMALL": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    }
+   }
+  },
+  {
+   "source": "10 / 4 == 2.5",
+   "expected": {
+    "DEMO01": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO02": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO03": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO04": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO05": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO06": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO07": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO08": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO09": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO10": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "ZERO_DEN": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "NEG_DEN": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "EMPTY": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "SMALL": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    }
+   }
+  },
+  {
+   "source": "1e3 == 1000",
+   "expected": {
+    "DEMO01": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO02": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO03": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO04": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO05": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO06": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO07": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO08": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO09": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO10": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "ZERO_DEN": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "NEG_DEN": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "EMPTY": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "SMALL": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    }
+   }
+  },
+  {
+   "source": "NetKarBuyume() <> 40",
+   "expected": {
+    "DEMO01": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO02": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO03": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO04": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO05": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO06": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO07": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO08": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO09": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO10": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "ZERO_DEN": {
+     "status": "failed",
+     "conditions": [
+      false
+     ]
+    },
+    "NEG_DEN": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "EMPTY": {
+     "status": "unknown",
+     "conditions": [
+      null
+     ]
+    },
+    "SMALL": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    }
+   }
+  },
+  {
+   "source": "// yorum\nNetKarBuyume() > 10 # sonda yorum\nand CariOran() > 1",
+   "expected": {
+    "DEMO01": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO02": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO03": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO04": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO05": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO06": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO07": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO08": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO09": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO10": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "ZERO_DEN": {
+     "status": "unknown",
+     "conditions": [
+      true,
+      null
+     ]
+    },
+    "NEG_DEN": {
+     "status": "unknown",
+     "conditions": [
+      true,
+      null
+     ]
+    },
+    "EMPTY": {
+     "status": "unknown",
+     "conditions": [
+      null,
+      null
+     ]
+    },
+    "SMALL": {
+     "status": "failed",
+     "conditions": [
+      false,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "source": "NetKarBuyume() > 10 or FAVOK() > 0",
+   "expected": {
+    "DEMO01": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO02": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO03": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO04": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO05": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO06": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO07": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO08": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO09": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "DEMO10": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "ZERO_DEN": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "NEG_DEN": {
+     "status": "passed",
+     "conditions": [
+      true
+     ]
+    },
+    "EMPTY": {
+     "status": "unknown",
+     "conditions": [
+      null
+     ]
+    },
+    "SMALL": {
+     "status": "unknown",
+     "conditions": [
+      null
+     ]
+    }
+   }
+  },
+  {
+   "source": "NetKarBuyume() > 10 and FAVOK() > 0",
+   "expected": {
+    "DEMO01": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO02": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO03": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO04": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO05": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO06": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO07": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO08": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO09": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "DEMO10": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true
+     ]
+    },
+    "ZERO_DEN": {
+     "status": "failed",
+     "conditions": [
+      true,
+      false
+     ]
+    },
+    "NEG_DEN": {
+     "status": "failed",
+     "conditions": [
+      true,
+      false
+     ]
+    },
+    "EMPTY": {
+     "status": "unknown",
+     "conditions": [
+      null,
+      null
+     ]
+    },
+    "SMALL": {
+     "status": "failed",
+     "conditions": [
+      false,
+      null
+     ]
+    }
+   }
+  },
+  {
+   "source": "// PETER LYNCH — QPS filtresi\n// Reel kâr büyümesi: enflasyonun 15 puan üstü, ama %50 üstü sürdürülemez\nNetKarBuyume() > UFE(12) + 15\nand NetKarBuyume() < UFE(12) + 50\n\n// Satış teyidi — kâr büyümesi muhasebesel mi, gerçek mi\nand SatisBuyume() > UFE(12)\n\n// Sektöre göre kalite\nand OzsermayeKarlilikSektorYillik() > 0\nand BrutKarMarjiSektorYillik() > 0\n\n// Ucuzluk\nand FiyatKazancOrani() > 0\nand FiyatKazancOrani() < 20\n\n// PEG < 1 — reel büyümeye göre, Lynch'in çekirdek kuralı\nand FiyatKazancOrani() / (NetKarBuyume() - UFE(12)) < 1\n\n// Bilanço\nand CariOran() > 1.5\nand ToplamBorc() / Ozsermaye() < 0.35\nand NetBorc() / FAVOK() < 2\n",
+   "expected": {
+    "DEMO01": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "DEMO02": {
+     "status": "passed",
+     "conditions": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "DEMO03": {
+     "status": "failed",
+     "conditions": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "DEMO04": {
+     "status": "failed",
+     "conditions": [
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "DEMO05": {
+     "status": "failed",
+     "conditions": [
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "DEMO06": {
+     "status": "failed",
+     "conditions": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+     ]
+    },
+    "DEMO07": {
+     "status": "failed",
+     "conditions": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true
+     ]
+    },
+    "DEMO08": {
+     "status": "failed",
+     "conditions": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "DEMO09": {
+     "status": "unknown",
+     "conditions": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      null
+     ]
+    },
+    "DEMO10": {
+     "status": "failed",
+     "conditions": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true
+     ]
+    },
+    "ZERO_DEN": {
+     "status": "failed",
+     "conditions": [
+      false,
+      true,
+      null,
+      null,
+      null,
+      true,
+      true,
+      false,
+      null,
+      null,
+      null
+     ]
+    },
+    "NEG_DEN": {
+     "status": "failed",
+     "conditions": [
+      false,
+      true,
+      null,
+      null,
+      null,
+      false,
+      true,
+      true,
+      null,
+      true,
+      true
+     ]
+    },
+    "EMPTY": {
+     "status": "unknown",
+     "conditions": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "SMALL": {
+     "status": "failed",
+     "conditions": [
+      false,
+      true,
+      false,
+      null,
+      null,
+      true,
+      true,
+      true,
+      false,
+      null,
+      null
+     ]
+    }
+   }
+  }
+ ]
+}

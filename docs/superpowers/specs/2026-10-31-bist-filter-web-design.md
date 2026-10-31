@@ -53,7 +53,7 @@ Formül tarayıcıda değerlendirilir: site aktif `stocks` LEFT JOIN `metrics` s
 - `borsapy`'nin `last_n > 4` yolu kullanılamaz: grupları etikete göre birleştirdiği için aynı adlı satırlar çoğalır (BIMAS "Finansal Borçlar" 2 yerine 8 satır) ve satır sırası bozulur.
 - Bu yüzden iç `_fetch_financial_table` çağrılır, 4'lü gruplar **satır sırasıyla** birleştirilir. Özel API olduğu için sürüm sabitlenir ve "BIMAS'ta iki Finansal Borçlar satırı" testi bunu korur.
 - Her istekte tam 4 dönem gönderilir; `UFRS` daha azında boş dönüyor.
-- Dönem listesi tamamlanmış son çeyrekten başlar. Kütüphanenin takvimi 3. çeyrek bilançolarını Aralık'a kadar istemiyor. Yayınlanmamış dönem `XI_29`'da düşüyor, `UFRS`'te sütun olarak geliyor; tüm değerleri boş veya 0 olan dönem atılır.
+- Dönem listesi tamamlanmış son çeyrekten başlar. Kütüphanenin takvimi 3. çeyrek bilançolarını Aralık'a kadar istemiyor. Yayınlanmamış dönemde tüm değerler boş veya 0 gelir ve o dönem atılır. Bugün 104 şirketin 3. çeyreği böyle yakalanıyor.
 - 12 çeyrek çekilir: tablolar kümülatif olduğu için önceki TTM, 2 yıl öncenin aynı dönemine ihtiyaç duyar.
 - Grup: önce `XI_29`, veri yoksa `UFRS`. `UFRS` dönen şirket `is_financial = true`. İkisinde de yoksa hisse "tablo yok" sayılır, hata sayılmaz. Bazı aracı kurumlar böyle (ISFIN).
 
@@ -80,16 +80,16 @@ Formül tarayıcıda değerlendirilir: site aktif `stocks` LEFT JOIN `metrics` s
 | Net kâr büyüme | TTM / önceki TTM − 1, puan | önceki TTM ≤ 0 |
 | Satış büyüme | aynı | önceki TTM ≤ 0, finansal şirket |
 | F/K | piyasa değeri / TTM ana ortaklık net kârı (negatif olabilir) | kâr = 0 |
-| ROE | TTM ana ortaklık kârı / son ana ortaklık özkaynağı | özkaynak ≤ 0 |
+| ROE | TTM ana ortaklık kârı / (bu yıl + geçen yılın aynı dönemi özkaynağı) ÷ 2. Geçen yıl yoksa son özkaynak. Kaynakla medyan fark %0,02. | son özkaynak veya ortalama ≤ 0 |
 | Brüt marj | TTM brüt kâr / TTM satış | satış ≤ 0, finansal şirket |
 | Sektör farkı | şirket − sektör medyanı | sektörde 5'ten az dolu değer |
 | Cari oran | Dönen Varlıklar / Kısa Vadeli Yükümlülükler | payda ≤ 0, finansal şirket |
 | Toplam borç | kısa + uzun vadeli Finansal Borçlar (bölüme göre) | finansal şirket, bilanço yok |
 | Özsermaye | Ana Ortaklığa Ait Özkaynaklar | bulunamazsa |
 | Net borç | toplam borç − Nakit ve Nakit Benzerleri | finansal şirket, bilanço yok |
-| FAVÖK | TTM `FAALİYET KARI (ZARARI)` + TTM `Amortisman & İtfa Payları` | amortisman bulunamazsa |
+| FAVÖK | TTM `Net Faaliyet Kar/Zararı` + TTM `Amortisman & İtfa Payları`. Kaynağın FD/FAVÖK'üyle medyan fark %0,25. | kalemlerden biri yoksa |
 
-Veri yoksa asla 0 yazılmaz. Tek istisna: tablo sabit şablondur ve tüm değerleri 0 olan satırlar saklanmaz. Bilanço o dönem için varsa eksik borç veya nakit satırı kaynağın bildirdiği 0'dır, borçsuz şirket "belirsiz" olmaz. Net kâr ana ortaklık payıdır. Büyüme, ROE, brüt marj ve sektör farkı puandır (62 = %62). `fk_sapma`: `borsapy_pe > 0` ve `|bizim − borsapy| / borsapy > %10`. `eski_bilanco`: son dönem, en yaygın son dönemden 2 çeyrek veya daha eskiyse.
+Veri yoksa 0 yazılmaz. Bilanço tablosu sabit şablondur ve kaynağın tüm dönemlerde 0 bildirdiği satırlar saklanmaz; bu yüzden bilanço o dönem için varsa saklanmamış borç veya nakit satırı veri eksikliği değil, kaynağın 0 bildirimi sayılır ve borçsuz şirket "belirsiz" olmaz. Bilanço yoksa bu metrikler boş kalır. Net kâr ana ortaklık payıdır. Büyüme, ROE, brüt marj ve sektör farkı puandır (62 = %62). `fk_sapma`: `borsapy_pe > 0` ve `|bizim − borsapy| / borsapy > %10`. `eski_bilanco`: son dönem, en yaygın son dönemden 2 çeyrek veya daha eskiyse.
 
 **Enflasyon muhasebesi (açık nokta):** Kaynak her dönemi yayınlandığı haliyle veriyor gibi görünüyor. Bu doğruysa büyüme yaklaşık nominaldir ve `UFE(12)` ile karşılaştırmak mantıklıdır, ama TTM farklı satın alma güçlerini karıştırır. Tablolar elle doğrulanır, sonuç sitede not olarak gösterilir ve finans uzmanına sorulur.
 
@@ -146,7 +146,7 @@ Whitelist = Supabase kullanıcı listesi. Herkese açık kayıt kapalı, `should
 
 ## Tasarım dili
 
-Sade, güven veren analist aracı: yoğun ama ferah tablolar, tabular rakamlar, az renk; kırmızı/yeşil yalnızca anlam taşıdığında. Açık tema varsayılan, koyu tema var, mobilde çalışır. Next.js App Router, Tailwind, shadcn/ui, TanStack Table.
+Sade, güven veren analist aracı: yoğun ama ferah tablolar, tabular rakamlar, az renk; kırmızı/yeşil yalnızca anlam taşıdığında. Açık tema varsayılan, koyu tema var, mobilde çalışır. Next.js App Router, Tailwind v4, Geist, Phosphor ikonları. Tablo: kendi sıralama ve filtre mantığı + `@tanstack/react-virtual`.
 
 ## Uygulama sırası
 

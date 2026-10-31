@@ -83,29 +83,18 @@ def _sum(*values: float | None) -> float | None:
     return sum(values)  # type: ignore[arg-type]
 
 
-def _financial_rows(statements: Statements) -> tuple[Row | None, float | None, list[dict[str, Any]]]:
-    """UFRS: (net kâr satırı, ana ortaklık özkaynağı, özkaynak terimleri)."""
+def _financial_rows(statements: Statements) -> tuple[Row | None, Row | None, Row | None]:
+    """UFRS: (net kâr, toplam özkaynak, azınlık payı) satırları."""
     income, balance = statements.income, statements.balance
-    period = latest_period(income)
     bank_equity = balance.find(BANK_EQUITY)
     if bank_equity is not None:
-        profit, equity_row, minority = income.find(BANK_PROFIT), bank_equity, balance.find(BANK_MINORITY)
-    else:
-        profit, equity_row, minority = (
-            income.find(INSURER_PROFIT),
-            balance.find(INSURER_EQUITY),
-            balance.find(INSURER_MINORITY),
-        )
-    if period is None or equity_row is None:
-        return profit, None, []
+        return income.find(BANK_PROFIT), bank_equity, balance.find(BANK_MINORITY)
+    return income.find(INSURER_PROFIT), balance.find(INSURER_EQUITY), balance.find(INSURER_MINORITY)
+
+
+def _parent_equity(equity_row: Row | None, minority: Row | None, period: str) -> float | None:
     total = _at(equity_row, period)
-    minority_value = _at(minority, period) or 0.0
-    if total is None:
-        return profit, None, []
-    return profit, total - minority_value, [
-        _term(equity_row.label, period, total),
-        _term(f"− {minority.label if minority else 'Azınlık Payları'}", period, minority_value),
-    ]
+    return None if total is None else total - (_at(minority, period) or 0.0)
 
 
 def compute_stock(
@@ -141,12 +130,15 @@ def compute_stock(
     previous = year_before(period)
 
     if is_financial:
-        profit_row, equity, equity_terms = _financial_rows(statements)
+        profit_row, equity_row, minority_row = _financial_rows(statements)
     else:
         profit_row = income.find("Ana Ortaklık Payları")
         equity_row = balance.find("Ana Ortaklığa Ait Özkaynaklar")
-        equity = _at(equity_row, period)
-        equity_terms = [] if equity_row is None else [_term(equity_row.label, period, equity)]
+        minority_row = None
+    equity = _parent_equity(equity_row, minority_row, period)
+    previous_equity = _parent_equity(equity_row, minority_row, previous)
+    equity_label = equity_row.label if equity_row else "Özkaynak"
+    equity_terms = [_term(equity_label, period, equity)] if equity is not None else []
 
     profit, profit_terms = ttm(profit_row, period)
     previous_profit, previous_profit_terms = ttm(profit_row, previous)
@@ -176,9 +168,24 @@ def compute_stock(
     if equity is not None and equity <= 0:
         flags.append("negatif_ozsermaye")
 
-    if profit is not None and equity is not None and equity > 0:
-        result["roe"] = profit / equity * 100
-    inputs["roe"] = {"formula": "Son 12 ay net kâr / özsermaye", "terms": profit_terms + equity_terms}
+    # Kaynak ROE'yi bu yıl ve geçen yılın aynı dönemi ortalamasıyla hesaplıyor (ölçüldü: medyan fark %0,02).
+    # Geçen yıl yoksa (yeni halka arz) son özsermaye kullanılır ve formül metni bunu söyler.
+    has_average = equity is not None and previous_equity is not None
+    roe_base = (equity + previous_equity) / 2 if has_average else equity
+    if profit is not None and equity is not None and equity > 0 and roe_base is not None and roe_base > 0:
+        result["roe"] = profit / roe_base * 100
+    inputs["roe"] = {
+        "formula": (
+            "Son 12 ay net kâr / ortalama özsermaye (bu yıl ve geçen yılın aynı dönemi)"
+            if has_average
+            else "Son 12 ay net kâr / son özsermaye (geçen yılın özsermayesi yok)"
+        ),
+        "terms": [
+            *profit_terms,
+            *equity_terms,
+            *([_term(equity_label, previous, previous_equity)] if has_average else []),
+        ],
+    }
 
     if is_financial:
         return result
@@ -238,11 +245,12 @@ def compute_stock(
         "terms": [*debt_terms, _term("Nakit ve Nakit Benzerleri", period, cash)],
     }
 
-    operating, operating_terms = ttm(income.find("FAALİYET KARI (ZARARI)"), period)
+    # Net Faaliyet Kar/Zararı kaynağın FD/FAVÖK'üyle tutuyor (ölçüldü: medyan fark %0,25).
+    operating, operating_terms = ttm(income.find("Net Faaliyet Kar/Zararı"), period)
     depreciation, depreciation_terms = ttm(cashflow.find("Amortisman & İtfa Payları"), period)
     result["favok"] = _sum(operating, depreciation)
     inputs["favok"] = {
-        "formula": "Son 12 ay faaliyet kârı + son 12 ay amortisman",
+        "formula": "Son 12 ay net faaliyet kârı + son 12 ay amortisman",
         "terms": operating_terms + depreciation_terms,
     }
     if result["favok"] is not None and result["favok"] <= 0:

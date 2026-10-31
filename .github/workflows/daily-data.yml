@@ -1,0 +1,47 @@
+name: Günlük veri
+
+on:
+  schedule:
+    # İş günleri 16:00 UTC = 19:00 TSİ. GitHub zamanlaması gecikebilir.
+    - cron: "0 16 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Veritabanına yazma, yalnızca erişimi ve veriyi dene"
+        type: boolean
+        default: false
+      limit:
+        description: "Yalnızca ilk N hisse (boş = tümü)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pipeline/requirements*.txt
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - run: python -m pytest -q
+      - name: Veri işi
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          args=()
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run /tmp/out.json); fi
+          if [ -n "$LIMIT" ]; then args+=(--limit "$LIMIT"); fi
+          python -W ignore -m bist_pipeline.run "${args[@]}"

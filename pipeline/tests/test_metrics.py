@@ -20,7 +20,7 @@ def industrial(income_rows=None, balance_rows=None, cash_rows=None):
     income = income_rows or [
         series("Satış Gelirleri", 600, 1000, 400, 800, 300),
         series("BRÜT KAR (ZARAR)", 180, 300, 120, 240, 90),
-        series("FAALİYET KARI (ZARARI)", 90, 150, 60, 120, 45),
+        series("Net Faaliyet Kar/Zararı", 90, 150, 60, 120, 45),
         series("Ana Ortaklık Payları", 72, 120, 48, 90, 33),
     ]
     balance = balance_rows or [
@@ -127,8 +127,15 @@ def test_missing_data_stays_empty_never_zero():
     assert result["cari_oran"] is None
 
 
+def test_roe_uses_average_of_this_and_last_year_equity():
+    balance = [Row("Ana Ortaklığa Ait Özkaynaklar", 0, {"2026Q2": 500, "2025Q2": 300})]
+    result = compute_stock(industrial(balance_rows=balance), None, None)
+    assert result["roe"] == 144 / 400 * 100
+    assert "ortalama" in result["inputs"]["roe"]["formula"]
+
+
 def test_negative_favok_flagged():
-    income = [series("FAALİYET KARI (ZARARI)", -90, -150, -60, -120, -45)]
+    income = [series("Net Faaliyet Kar/Zararı", -90, -150, -60, -120, -45)]
     assert "negatif_favok" in compute_stock(industrial(income_rows=income), None, None)["flags"]
 
 
