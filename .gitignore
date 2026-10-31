@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+.next/
+.env
+.env.*
+!.env.example
+.DS_Store
+.vercel/
+.supabase/
+.superpowers/

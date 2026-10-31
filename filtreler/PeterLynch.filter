@@ -1,0 +1,23 @@
+// PETER LYNCH — QPS filtresi
+// Reel kâr büyümesi: enflasyonun 15 puan üstü, ama %50 üstü sürdürülemez
+NetKarBuyume() > UFE(12) + 15
+and NetKarBuyume() < UFE(12) + 50
+
+// Satış teyidi — kâr büyümesi muhasebesel mi, gerçek mi
+and SatisBuyume() > UFE(12)
+
+// Sektöre göre kalite
+and OzsermayeKarlilikSektorYillik() > 0
+and BrutKarMarjiSektorYillik() > 0
+
+// Ucuzluk
+and FiyatKazancOrani() > 0
+and FiyatKazancOrani() < 20
+
+// PEG < 1 — reel büyümeye göre, Lynch'in çekirdek kuralı
+and FiyatKazancOrani() / (NetKarBuyume() - UFE(12)) < 1
+
+// Bilanço
+and CariOran() > 1.5
+and ToplamBorc() / Ozsermaye() < 0.35
+and NetBorc() / FAVOK() < 2
