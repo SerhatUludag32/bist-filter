@@ -1,6 +1,6 @@
 "use client";
 
-import { CaretRight, DownloadSimple, FloppyDisk, Trash, Warning, X } from "@phosphor-icons/react";
+import { BookOpen, CaretRight, DownloadSimple, FloppyDisk, Trash, Warning, X } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
 import { METRIC_COLUMNS } from "@/lib/columns";
@@ -12,6 +12,8 @@ import { rowFlags, type Macro, type SavedFilter, type StockRow } from "@/lib/typ
 import { DataTable, type Column } from "./DataTable";
 import { FlagBadges } from "./FlagBadges";
 import { FormulaEditor } from "./FormulaEditor";
+import { FormulaExplainer } from "./FormulaExplainer";
+import { FormulaGuide } from "./FormulaGuide";
 
 type Result = { row: StockRow; evaluation: Evaluation };
 
@@ -87,6 +89,7 @@ export function Screener({ rows, macro, initialFilters }: { rows: StockRow[]; ma
   const [openCode, setOpenCode] = useState<string | null>(null);
   const [notice, setNotice] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
   const [saving, setSaving] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
 
   const macroValues = useMemo(() => Object.fromEntries(macro.map((item) => [item.key, item.value])), [macro]);
   const deferredSource = useDeferredValue(source);
@@ -165,6 +168,24 @@ export function Screener({ rows, macro, initialFilters }: { rows: StockRow[]; ma
     downloadCsv(`tarama-${labels[tab].toLocaleLowerCase("tr-TR")}.csv`, toCsv(header, body));
   }
 
+  const explained = useMemo(
+    () => results.map(({ evaluation }) => ({ status: evaluation.status, conditions: evaluation.conditions.map((condition) => condition.result) })),
+    [results],
+  );
+
+  function insertField(signature: string) {
+    setSource((current) => (current.trim() ? `${current.trimEnd()}\nand ${signature} ` : `${signature} `));
+    setGuideOpen(false);
+  }
+
+  function applyRecipe(recipe: string) {
+    setSelectedId(null);
+    setSource(recipe);
+    setOpenCode(null);
+    setNotice(null);
+    setGuideOpen(false);
+  }
+
   const ufe = macro.find((item) => item.key === "ufe_12");
   const macroMissing = formula?.fields.some((field) => field.key in { ufe_12: 1, tufe_12: 1 } && macroValues[field.key] === undefined);
 
@@ -182,7 +203,12 @@ export function Screener({ rows, macro, initialFilters }: { rows: StockRow[]; ma
         </div>
 
         <div className="grid gap-1.5">
-          <label htmlFor="formul" className="font-medium">Formül</label>
+          <div className="flex items-center justify-between gap-2">
+            <label htmlFor="formul" className="font-medium">Formül</label>
+            <button type="button" className="btn !h-7" onClick={() => setGuideOpen(true)}>
+              <BookOpen size={14} /> Formül rehberi
+            </button>
+          </div>
           <FormulaEditor value={source} onChange={setSource} invalid={Boolean(error)} describedBy={error ? "formul-hata" : undefined} />
           {error ? (
             <p id="formul-hata" role="alert" className="text-negative">
@@ -205,6 +231,8 @@ export function Screener({ rows, macro, initialFilters }: { rows: StockRow[]; ma
           )}
           {notice && <span role="status" className={notice.tone === "ok" ? "text-positive" : "text-negative"}>{notice.text}</span>}
         </div>
+
+        {formula && <FormulaExplainer formula={formula} results={explained} />}
 
         <dl className="mt-auto grid gap-1 border-t border-line pt-3 text-ink-2">
           {ufe && (
@@ -275,6 +303,7 @@ export function Screener({ rows, macro, initialFilters }: { rows: StockRow[]; ma
           )}
         </div>
       </section>
+      <FormulaGuide open={guideOpen} onClose={() => setGuideOpen(false)} onInsert={insertField} onUseRecipe={applyRecipe} />
     </div>
   );
 }

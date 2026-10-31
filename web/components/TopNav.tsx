@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { formatDateTime } from "@/lib/format";
 import { createClient } from "@/lib/supabase/client";
+import { RefreshButton } from "./RefreshButton";
 
 const LINKS = [
   { href: "/hisseler", label: "Hisseler", match: ["/hisseler", "/hisse/"] },
@@ -62,6 +63,7 @@ export function TopNav({ lastSuccess }: { lastSuccess: string | null }) {
       </nav>
       <div className="ml-auto flex items-center gap-2">
         <span className="hidden text-ink-3 md:inline">Son güncelleme: {formatDateTime(lastSuccess)}</span>
+        <RefreshButton />
         <ThemeToggle />
         <button type="button" onClick={signOut} className="btn w-8 !px-0" aria-label="Çıkış yap" title="Çıkış yap">
           <SignOut size={16} />

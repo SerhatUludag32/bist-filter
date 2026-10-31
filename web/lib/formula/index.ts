@@ -135,6 +135,7 @@ class Parser {
     if (this.tokens.length === 0) throw fail(this.src, 0, "Formül boş");
     const node = this.parseOr();
     const rest = this.peek();
+    if (rest?.text === ",") throw this.errorHere("Ondalık için nokta kullanın: 1,5 değil 1.5");
     if (rest) throw this.errorHere(`Beklenmeyen ifade: ${rest.text} (eksik "and" olabilir)`);
     return node;
   }

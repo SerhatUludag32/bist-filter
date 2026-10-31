@@ -47,6 +47,10 @@ cd web && npm test && npm run typecheck
 
 GitHub sunucuları veri kaynağına erişemezse veri işi kendi bilgisayarında zamanlanmış görev olarak çalıştırılır.
 
+## Sitedeki Güncelle düğmesi
+
+Düğme GitHub'daki "Günlük veri" işini tetikler, yaklaşık 8 dakika sürer ve son başlangıçtan sonra 15 dakika beklenir. Vercel'de `GITHUB_DISPATCH_TOKEN` gerekir: yalnızca bu depoya, yalnızca **Actions: Read and write** yetkili fine-grained GitHub anahtarı. Süresi dolunca düğme hata verir, yenisi Vercel'e yazılır.
+
 ## Whitelist değişikliği
 
 Supabase panelinde Authentication > Users. Eklenen mail girebilir, silinen giremez.

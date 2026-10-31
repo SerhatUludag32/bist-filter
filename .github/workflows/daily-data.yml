@@ -18,6 +18,11 @@ on:
 permissions:
   contents: read
 
+# Zamanlanmış çalışma ile sitedeki düğme üst üste binmesin.
+concurrency:
+  group: daily-data
+  cancel-in-progress: false
+
 jobs:
   run:
     runs-on: ubuntu-latest

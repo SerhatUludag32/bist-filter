@@ -51,6 +51,7 @@ describe("hatalar konum bildirir", () => {
     ["FAVOK() @ 1", "Anlaşılmayan"],
     ["FAVOK() > 0 && CariOran() > 1", "Anlaşılmayan"],
     ["UFE(6) > 1", "Bilinmeyen"],
+    ["CariOran() > 1,5", "nokta"],
     ["UFE(FAVOK()) > 1", "sabit sayı"],
   ])("%j", (source, message) => {
     expect(() => parseFormula(source)).toThrowError(message);
