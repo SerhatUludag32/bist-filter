@@ -1,12 +1,14 @@
-# Bu filtre için bir şirketten tam olarak ne gerekiyor?
+# Metrikler ve gereken veri
 
-İki seviye var: (A) filtrenin doğrudan istediği **11 hesaplanmış metrik**, (B) o metrikleri
-üretmek için gereken **ham bilanço/gelir tablosu kalemleri**. Veri kaynağın hazır oranlar
-veriyorsa (A) yeter; ham mali tablo veriyorsa (B)'den (A)'yı biz hesaplarız.
+İki seviye var: (A) filtrenin doğrudan kullandığı **11 hesaplanmış metrik**, (B) bu metrikleri
+üretmek için gereken **ham bilanço ve gelir tablosu kalemleri**. Veri kaynağı hazır oranlar
+veriyorsa (A) yeterli; ham mali tablo veriyorsa (A), (B)'den hesaplanır.
+
+Kesin hesap kuralları [`tasarim.md`](tasarim.md) içindeki "Metrik kuralları" bölümünde.
 
 ---
 
-## A) Filtrenin doğrudan istediği 11 alan (CSV kolonu)
+## A) Filtrenin kullandığı 11 alan (CSV kolonu)
 
 | # | CSV kolonu | Formüldeki karşılığı | Birim | Tanım |
 |---|---|---|---|---|
@@ -22,9 +24,9 @@ veriyorsa (A) yeter; ham mali tablo veriyorsa (B)'den (A)'yı biz hesaplarız.
 | 10 | `favok` | `FAVOK()` | TL | Son 12 ay FAVÖK (EBITDA) |
 | 11 | `ufe_12` *(veya `--ufe 30`)* | `UFE(12)` | puan | ÜFE yıllık değişim — **tüm tarama için tek değer** |
 
-3 ve 4 numaralı alanlar benim yorumum: ">0 = sektör ortalamasının üstünde". Orijinal
-platformda bunlar sadece "sektör bazlı yıllık ROE" (yani mutlak değer) ise, `> 0` koşulu
-neredeyse hiçbir şeyi filtrelemez — arkadaşına bunu sorması iyi olur.
+3 ve 4 numaralı alanlar sektör medyanından fark olarak yorumlanır: `> 0` sektör medyanının
+üstünde demektir. Bu alanlar mutlak değer (örneğin sektör bazlı yıllık ROE) olarak tanımlansaydı
+`> 0` koşulu neredeyse hiçbir hisseyi elemezdi.
 
 ## B) Ham mali tablodan üretmek için gereken kalemler
 
@@ -63,15 +65,14 @@ neredeyse hiçbir şeyi filtrelemez — arkadaşına bunu sorması iyi olur.
 | ÜFE | 13 aylık endeks | 12 aylık değişim için |
 | **2016–2026 backtest** | **12 yıl (2014 başından)** | 10 yıl test + 2 yıl "ısınma" penceresi, yoksa 2016'nın ilk taraması yapılamaz |
 
-**Backtest yapacaksan kritik iki nokta:**
+**Backtest için kritik iki nokta:**
 
-1. **Yayın tarihi zorunlu.** Bilançoların KAP'a hangi gün düştüğünü bilmen lazım. 2016 Q1
-   bilançosu Mayıs'ta yayınlanır; Nisan'da o veriyle tarama yaparsan geleceği görmüş olursun
-   (look-ahead bias) ve backtest sahte şekilde iyi çıkar. Sosyal medyadaki backtest'lerin
-   çoğu tam bu yüzden gerçekte tekrarlanamaz.
+1. **Yayın tarihi zorunlu.** Bilançoların KAP'a hangi gün düştüğü bilinmelidir. 2016 Q1
+   bilançosu Mayıs'ta yayınlanır; Nisan'da o veriyle tarama yapmak geleceği görmek demektir
+   (look-ahead bias) ve backtest gerçekte olduğundan iyi görünür.
 2. **O günkü fiyat.** F/K'yı bugünün fiyatıyla değil, taramanın yapıldığı tarihteki fiyatla
    hesaplamak gerekir. Ayrıca sermaye artırımı/bölünme düzeltmesi ve **borsadan çıkmış
    şirketler** (survivorship bias) de listede olmalı.
 
-Sadece "şu an hangi hisseler geçiyor" sorusunu cevaplamak istiyorsan bunların hiçbiri
+Yalnızca "şu an hangi hisseler geçiyor" sorusu için bunların hiçbiri
 gerekmez — tek bir güncel snapshot (11 kolon × ~500 hisse) yeter.

@@ -2,7 +2,7 @@
 """
 filtre.py - .filter dosyalarindaki tarama formullerini bir veri setine uygular.
 
-Ekran goruntusundeki formul dili (NetKarBuyume() > UFE(12) + 15 and ...) icin
+Tarama formul dili (NetKarBuyume() > UFE(12) + 15 and ...) icin
 kucuk bir yorumlayici: tokenizer + recursive-descent parser + uc degerli
 (True/False/BELIRSIZ) mantik ile calisan degerlendirici.
 

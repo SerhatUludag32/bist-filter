@@ -1,16 +1,16 @@
-# BIST Filter Web — Tasarım
+# BIST Filter — Tasarım
 
-Tarih: 2026-10-31 · Durum: mimari kullanıcı tarafından onaylandı, ayrıntılar canlı veriyle güncellendi
+İlk sürüm: 2026-10-31. Ayrıntılar canlı veriyle yapılan testlere göre güncellendi.
 
 ## Amaç
 
-Tek bir finans uzmanının kullanacağı, kapalı ve ücretsiz bir web sitesi. Üç işi var:
+Küçük bir kullanıcı grubunun kullandığı, davetle girilen ve ücretsiz altyapıda çalışan bir web sitesi. Üç işi var:
 
 1. Tüm BIST şirketlerinin çekilen verisini göstermek ki veri elle kontrol edilebilsin (`borsapy` hatalı olabilir).
 2. Tek bir hissenin tüm detayını göstermek.
 3. Girilen formülle tüm hisseleri filtreleyip değerleriyle listelemek.
 
-Ticari değil, para alınmıyor. Veri kaynağının "kişisel ve eğitim amaçlı" koşulu geçerli; site herkese açılmaz.
+Ticari değildir. Veri kaynağının "kişisel ve eğitim amaçlı" koşulu geçerli olduğu için site herkese açık değildir.
 
 ## Kapsam dışı (ilk sürüm)
 
@@ -19,7 +19,7 @@ Backtest, kullanıcı yönetim ekranı, şifreli giriş, gerçek zamanlı fiyat,
 ## Mimari
 
 ```text
-GitHub Actions, özel depo (iş günleri 19:00 TSİ)
+GitHub Actions (iş günleri 19:00 TSİ)
   → pipeline/ (Python 3.13 + borsapy==0.11.0)
   → Supabase Postgres
   ← Next.js (Vercel Hobby) ← giriş yapmış kullanıcı
@@ -91,7 +91,7 @@ Formül tarayıcıda değerlendirilir: site aktif `stocks` LEFT JOIN `metrics` s
 
 Veri yoksa 0 yazılmaz. Bilanço tablosu sabit şablondur ve kaynağın tüm dönemlerde 0 bildirdiği satırlar saklanmaz; bu yüzden bilanço o dönem için varsa saklanmamış borç veya nakit satırı veri eksikliği değil, kaynağın 0 bildirimi sayılır ve borçsuz şirket "belirsiz" olmaz. Bilanço yoksa bu metrikler boş kalır. Net kâr ana ortaklık payıdır. Büyüme, ROE, brüt marj ve sektör farkı puandır (62 = %62). `fk_sapma`: `borsapy_pe > 0` ve `|bizim − borsapy| / borsapy > %10`. `eski_bilanco`: son dönem, en yaygın son dönemden 2 çeyrek veya daha eskiyse.
 
-**Enflasyon muhasebesi (açık nokta):** Kaynak her dönemi yayınlandığı haliyle veriyor gibi görünüyor. Bu doğruysa büyüme yaklaşık nominaldir ve `UFE(12)` ile karşılaştırmak mantıklıdır, ama TTM farklı satın alma güçlerini karıştırır. Tablolar elle doğrulanır, sonuç sitede not olarak gösterilir ve finans uzmanına sorulur.
+**Enflasyon muhasebesi (açık nokta):** Kaynak her dönemi yayınlandığı haliyle veriyor gibi görünüyor. Bu doğruysa büyüme yaklaşık nominaldir ve `UFE(12)` ile karşılaştırmak mantıklıdır, ama TTM farklı satın alma güçlerini karıştırır. Tablolar elle doğrulanır ve bu durum sitede not olarak gösterilir.
 
 **Finansal şirketler (`UFRS_K` / `UFRS`):** Etiketleri farklıdır ve nakit akışı gelmez. Bankada net kâr `23.1 Grubun Karı/Zararı`, özkaynak `XVI. ÖZKAYNAKLAR − 16.5 Azınlık Payları`. Sigortada net kâr `N- Dönem Net Karı veya Zararı`, özkaynak `Özsermaye Toplamı − G-Azınlık Payları`. Yalnızca net kâr büyüme, F/K, ROE, ROE sektör farkı ve özsermaye hesaplanır; diğerleri boş kalır, formülde "belirsiz" olur. Etiket bulunamazsa o metrik boş kalır.
 
@@ -103,7 +103,7 @@ Veri yoksa 0 yazılmaz. Bilanço tablosu sabit şablondur ve kaynağın tüm dö
 
 1. Başta `snapshots` satırı `status = running` ile açılır. Tüm veri belleğe çekilir: 3 eş zamanlı istek, hisse arası 0,2 sn, 3 tekrar.
 2. Eşik kontrolü: `universe < 400`, tablosu gelen hisse `< 300`, istek hatası oranı `> %20` veya eksik sektör endeksi varsa `snapshots.status = failed` yapılır ve **başka hiçbir şey yazılmaz**.
-3. Eşik geçilirse sırayla `macro`, `stocks`, `statements`, `prices`, `metrics` yazılır, en son `snapshots` satırı `success` olur. Tek kullanıcı ve akşam çalışması olduğu için kısa geçiş anı kabul edilir. İş yarıda ölürse satır `running` kalır, site bunu "güncelleme tamamlanmadı" diye gösterir.
+3. Eşik geçilirse sırayla `macro`, `stocks`, `statements`, `prices`, `metrics` yazılır, en son `snapshots` satırı `success` olur. Kullanıcı sayısı az ve iş akşam çalıştığı için kısa geçiş anı kabul edilir. İş yarıda ölürse satır `running` kalır, site bunu "güncelleme tamamlanmadı" diye gösterir.
 4. Tek hisse hatası işi durdurmaz: eski satırları kalır, `eski_veri` alır, o çalışmanın sektör medyanına girmez.
 5. Listede artık olmayan hisse `active = false` olur, listelerde gösterilmez.
 6. Site son başarılı güncellemeyi gösterir; 4 günden eskiyse uyarır (hafta sonu yanlış alarm vermesin).
@@ -150,7 +150,7 @@ Sade, güven veren analist aracı: yoğun ama ferah tablolar, tabular rakamlar, 
 
 ## Uygulama sırası
 
-1. **Pipeline + risk kapısı:** tam çalışma, GitHub Actions'tan erişim testi. Engellenirse iş kullanıcının Mac'inde zamanlanır.
+1. **Pipeline + risk kapısı:** tam çalışma, GitHub Actions'tan erişim testi. Engellenirse iş yerel bir makinede zamanlanır.
 2. Supabase şeması, RLS, giriş, `/hisseler`, `/hisse/[kod]`.
 3. Formül motoru, golden testler, `/tarama`.
 4. Tasarım cilası, Vercel yayını, Actions zamanlaması.
@@ -158,7 +158,7 @@ Sade, güven veren analist aracı: yoğun ama ferah tablolar, tabular rakamlar, 
 ## Kalan riskler
 
 1. GitHub Actions IP'lerinden kaynak erişimi (Faz 1'de denenir).
-2. Çalışma süresi: özel depoda ayda 2.000 dakika.
+2. Çalışma süresi: GitHub Actions dakika kotası.
 3. Supabase hazır mail limiti; yetmezse ücretsiz SMTP.
 4. Günlük işin Supabase'in 7 günlük durdurmasını önleyip önlemediği.
 5. Özel API (`_fetch_financial_table`): sürüm sabit, test korumalı.
