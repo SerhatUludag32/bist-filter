@@ -1,2 +1,5 @@
+# tradingview-screener PyPI'dan kaldırıldı (Aralık 2026); borsapy ona bağımlı.
+# MIT lisanslı 3.2.2 sürümü depoda tutuluyor. Yol pipeline/ klasörüne göredir.
+./vendor/tradingview_screener-3.2.2-py3-none-any.whl
 borsapy==0.11.0
 httpx>=0.28,<1
